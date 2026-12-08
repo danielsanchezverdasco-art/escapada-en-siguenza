@@ -479,23 +479,26 @@
               <span class="done-badge" id="casaDone" style="display:none">¡Completado!</span><br id="casaBr" style="display:none" />
               <button class="btn mini" id="btnPlayMap">Jugar</button>
             </article>
-            <article class="level-card locked">
-              <div class="num">Nivel 2</div>
+            <article class="level-card">
+              <div class="num">Nivel 2 · Medio</div>
               <h3>El Castillo</h3>
-              <p>El castillo de los obispos aguarda sobre el cerro, al atardecer.</p>
-              <span class="lockbadge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="#e9cfa8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#e9cfa8" stroke-width="2.2"/></svg>Próximamente</span>
+              <p>El castillo de los obispos aguarda sobre el cerro, al atardecer. Un guardia patrulla el salón: si os ve, volvéis al inicio.</p>
+              <span class="done-badge" id="doneBadge2" style="display:none">¡Completado!</span><br id="doneBr2" style="display:none" />
+              <button class="btn mini" id="btnPlay2">Jugar</button>
             </article>
-            <article class="level-card locked">
-              <div class="num">Nivel 3</div>
+            <article class="level-card">
+              <div class="num">Nivel 3 · Difícil</div>
               <h3>La Catedral</h3>
-              <p>La Fortis Seguntina y su Doncel, entre piedra e historia.</p>
-              <span class="lockbadge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="#e9cfa8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#e9cfa8" stroke-width="2.2"/></svg>Próximamente</span>
+              <p>La Fortis Seguntina y su Doncel, entre piedra e historia. Las sombras patrullan la nave.</p>
+              <span class="done-badge" id="doneBadge3" style="display:none">¡Completado!</span><br id="doneBr3" style="display:none" />
+              <button class="btn mini" id="btnPlay3">Jugar</button>
             </article>
-            <article class="level-card locked">
-              <div class="num">Nivel 4</div>
+            <article class="level-card">
+              <div class="num">Nivel 4 · El gran paseo</div>
               <h3>Calles de Sigüenza</h3>
-              <p>Un paseo de la mano por el casco antiguo y la Plaza Mayor.</p>
-              <span class="lockbadge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="#e9cfa8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#e9cfa8" stroke-width="2.2"/></svg>Próximamente</span>
+              <p>Un paseo de la mano por el casco antiguo y la Plaza Mayor, al atardecer. Tres sombras vigilan las calles.</p>
+              <span class="done-badge" id="doneBadge4" style="display:none">¡Completado!</span><br id="doneBr4" style="display:none" />
+              <button class="btn mini" id="btnPlay4">Jugar</button>
             </article>
           </div>
           <div class="btnrow" style="margin-top:20px">
@@ -506,22 +509,23 @@
         <!-- VICTORY SCREEN -->
         <section class="screen win" id="scrWin">
           <div class="float-hearts" id="floatHearts"></div>
-          <p class="kicker">Nivel 1 completado</p>
-          <h2>¡La puerta se ha abierto!</h2>
-          <p class="subtitle">Anita y Dani salen de la casa de piedra cogidos de la mano. La escapada por Sigüenza no ha hecho más que empezar…</p>
+          <p class="kicker" id="winKicker">Nivel 1 completado</p>
+          <h2 id="winTitle">¡La puerta se ha abierto!</h2>
+          <p class="subtitle" id="winSub">Anita y Dani salen de la casa de piedra cogidos de la mano. La escapada por Sigüenza no ha hecho más que empezar…</p>
           <div class="heroes">
             <img id="winAnita" alt="Anita" />
             <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 4.9 5.9 4.9c2 0 3.6 1.1 4.6 2.7l1.5 2.3 1.5-2.3c1-1.6 2.6-2.7 4.6-2.7 3.6 0 5.5 3.7 3.9 6.8C19.5 16.1 12 21 12 21Z" fill="#e2547a" stroke="#8e2443" stroke-width="1.2" transform="scale(0.92) translate(1,0)"/></svg>
             <img id="winDani" alt="Dani" />
           </div>
           <div class="btnrow">
-            <button class="btn gold" id="btnSeeMap">Ver el mapa de Sigüenza</button>
+            <button class="btn gold" id="btnNext">Siguiente nivel</button>
             <button class="btn ghost" id="btnAgain">Jugar otra vez</button>
+            <button class="btn ghost" id="btnWinMap">Mapa</button>
           </div>
         </section>
       </div>
       <p class="rotate-hint">Consejo: gira el móvil a horizontal para ver la casa más grande.</p>
-      <p class="foot">Nivel 1 · La casa de piedra — Anita y Dani en Sigüenza</p>
+      <p class="foot" id="footNote">Nivel 1 · La casa de piedra — Anita y Dani en Sigüenza</p>
     </div>
 
     <script>
@@ -635,33 +639,179 @@
       // ---------- Estado ----------
       var state = "loading"; // loading | menu | map | playing | won
       var mapFrom = "menu";
-      var levelDone = false;
+      var curLevel = 1;
+      var doneLevels = { 1: false, 2: false, 3: false, 4: false };
       var sprAnita = null, sprDani = null;
       var displayURL = { anita: "", dani: "" };
 
-      // ---------- Nivel ----------
-      var platforms = [
-        { x: 292,  y: 400, w: 152, h: 18 },
-        { x: 516,  y: 330, w: 142, h: 18 },
-        { x: 726,  y: 260, w: 152, h: 18 },
-        { x: 972,  y: 380, w: 172, h: 18 },
-        { x: 1222, y: 300, w: 142, h: 18 },
-        { x: 1436, y: 390, w: 162, h: 18 }
-      ];
-      var DOOR = { x: 2036, w: 92, h: 168 };
-      var SWITCHES = [
-        { x: 1812, w: 46, pressed: false },
-        { x: 1862, w: 46, pressed: false }
-      ];
+      // ---------- Niveles ----------
+      // Misma mecánica en los cuatro: llave + recuerdos + los dos
+      // interruptores a la vez. Los niveles 2-4 añaden más plataformas,
+      // más recuerdos y patrullas que devuelven a la pareja al inicio
+      // (sin perder lo recogido) si la tocan.
+      var LEVELS = {
+        1: {
+          name: "La casa de piedra", world: 2240, spawnX: 178,
+          place: "por la casa", exitText: "Salid de la casa juntos",
+          welcome: "¡Bienvenidos a la casa de piedra!",
+          platforms: [
+            { x: 292,  y: 400, w: 152, h: 18 },
+            { x: 516,  y: 330, w: 142, h: 18 },
+            { x: 726,  y: 260, w: 152, h: 18 },
+            { x: 972,  y: 380, w: 172, h: 18 },
+            { x: 1222, y: 300, w: 142, h: 18 },
+            { x: 1436, y: 390, w: 162, h: 18 }
+          ],
+          door: { x: 2036, w: 92, h: 168 },
+          switches: [1812, 1862],
+          key: { x: 786, y: 206 },
+          memories: [
+            { x: 352,  y: 330, name: "la foto junto a la chimenea" },
+            { x: 1042, y: 336, name: "la foto en la habitación" },
+            { x: 1278, y: 256, name: "la foto desde la repisa" }
+          ],
+          enemies: [],
+          extTop: "#5f3a1e", extBot: "#3a2310",
+          winKicker: "Nivel 1 completado",
+          winTitle: "¡La puerta se ha abierto!",
+          winSub: "Anita y Dani salen de la casa de piedra cogidos de la mano. La escapada por Sigüenza no ha hecho más que empezar…"
+        },
+        2: {
+          name: "El Castillo", world: 2600, spawnX: 120,
+          place: "por el castillo", exitText: "Salid del castillo juntos",
+          welcome: "¡Bienvenidos al castillo de los obispos!",
+          platforms: [
+            { x: 300,  y: 396, w: 150, h: 18 },
+            { x: 520,  y: 326, w: 140, h: 18 },
+            { x: 730,  y: 256, w: 150, h: 18 },
+            { x: 960,  y: 330, w: 150, h: 18 },
+            { x: 1180, y: 400, w: 150, h: 18 },
+            { x: 1400, y: 320, w: 140, h: 18 },
+            { x: 1610, y: 250, w: 150, h: 18 },
+            { x: 1830, y: 330, w: 150, h: 18 },
+            { x: 2050, y: 400, w: 140, h: 18 }
+          ],
+          door: { x: 2400, w: 92, h: 168 },
+          switches: [2180, 2230],
+          key: { x: 805, y: 202 },
+          memories: [
+            { x: 590,  y: 282, name: "la foto en el patio de armas" },
+            { x: 1255, y: 356, name: "la foto junto a la armadura" },
+            { x: 1685, y: 206, name: "la foto desde la torre del homenaje" },
+            { x: 1905, y: 286, name: "la foto en el salón de los obispos" }
+          ],
+          enemies: [
+            { type: "guard", x: 1250, min: 1020, max: 1760, speed: 1.15 }
+          ],
+          fxTorches: [210, 950, 1500, 2260],
+          extTop: "#43444c", extBot: "#2b2c33",
+          winKicker: "Nivel 2 completado",
+          winTitle: "¡El castillo es vuestro!",
+          winSub: "Desde lo alto del cerro, Anita y Dani ven Sigüenza a sus pies. El castillo de los obispos ya guarda un recuerdo más: el suyo."
+        },
+        3: {
+          name: "La Catedral", world: 2900, spawnX: 110,
+          place: "por la catedral", exitText: "Salid de la catedral juntos",
+          welcome: "¡Bienvenidos a la Fortis Seguntina!",
+          platforms: [
+            { x: 280,  y: 400, w: 145, h: 18 },
+            { x: 490,  y: 330, w: 135, h: 18 },
+            { x: 690,  y: 262, w: 145, h: 18 },
+            { x: 900,  y: 336, w: 145, h: 18 },
+            { x: 1110, y: 404, w: 135, h: 18 },
+            { x: 1310, y: 330, w: 145, h: 18 },
+            { x: 1520, y: 258, w: 135, h: 18 },
+            { x: 1720, y: 332, w: 145, h: 18 },
+            { x: 1930, y: 402, w: 135, h: 18 },
+            { x: 2130, y: 326, w: 145, h: 18 },
+            { x: 2340, y: 398, w: 135, h: 18 }
+          ],
+          door: { x: 2700, w: 92, h: 168 },
+          switches: [2480, 2530],
+          key: { x: 1587, y: 204 },
+          memories: [
+            { x: 557,  y: 286, name: "la foto bajo la vidriera" },
+            { x: 972,  y: 292, name: "la foto ante el Doncel" },
+            { x: 1382, y: 286, name: "la foto en el claustro" },
+            { x: 1997, y: 358, name: "la foto junto al órgano" },
+            { x: 2407, y: 354, name: "la foto en la capilla mayor" }
+          ],
+          enemies: [
+            { type: "shadow", x: 1000, min: 820,  max: 1420, speed: 1.3 },
+            { type: "shadow", x: 2150, min: 1850, max: 2380, speed: 1.5 }
+          ],
+          fxCandles: [330, 1180, 2030, 2620],
+          extTop: "#3f3d4e", extBot: "#272533",
+          winKicker: "Nivel 3 completado",
+          winTitle: "¡La catedral os abre sus puertas!",
+          winSub: "Entre vidrieras y siglos de piedra, Anita y Dani salen de la Fortis Seguntina más unidos que nunca. Solo queda el paseo final por el pueblo…"
+        },
+        4: {
+          name: "Calles de Sigüenza", world: 3200, spawnX: 110,
+          place: "por las calles", exitText: "Cruzad el arco juntos, de la mano",
+          welcome: "¡El gran paseo por Sigüenza empieza!",
+          platforms: [
+            { x: 270,  y: 402, w: 140, h: 18 },
+            { x: 475,  y: 334, w: 130, h: 18 },
+            { x: 670,  y: 266, w: 140, h: 18 },
+            { x: 875,  y: 340, w: 140, h: 18 },
+            { x: 1080, y: 406, w: 130, h: 18 },
+            { x: 1275, y: 332, w: 140, h: 18 },
+            { x: 1480, y: 262, w: 130, h: 18 },
+            { x: 1675, y: 336, w: 140, h: 18 },
+            { x: 1880, y: 404, w: 130, h: 18 },
+            { x: 2075, y: 330, w: 140, h: 18 },
+            { x: 2280, y: 260, w: 130, h: 18 },
+            { x: 2445, y: 336, w: 140, h: 18 },
+            { x: 2650, y: 402, w: 130, h: 18 }
+          ],
+          door: { x: 3000, w: 92, h: 168 },
+          switches: [2780, 2830],
+          key: { x: 2345, y: 206 },
+          memories: [
+            { x: 540,  y: 290, name: "la foto en la calle Mayor" },
+            { x: 945,  y: 296, name: "la foto bajo los soportales" },
+            { x: 1345, y: 288, name: "la foto en la Plaza Mayor" },
+            { x: 1745, y: 292, name: "la foto junto a la catedral al atardecer" },
+            { x: 2145, y: 286, name: "la foto en el mirador" },
+            { x: 2715, y: 358, name: "la foto del paseo de la mano" }
+          ],
+          enemies: [
+            { type: "shadow", x: 1150, min: 900,  max: 1500, speed: 1.35 },
+            { type: "shadow", x: 2050, min: 1750, max: 2380, speed: 1.55 },
+            { type: "shadow", x: 2560, min: 2440, max: 2640, speed: 1.8 }
+          ],
+          fxLamps: [360, 1060, 1760, 2460],
+          extTop: "#5d4034", extBot: "#38261d",
+          winKicker: "Nivel 4 completado · Fin de la escapada",
+          winTitle: "¡Escapada completada!",
+          winSub: "Anita y Dani han recorrido Sigüenza entera, de la mano y recuerdo a recuerdo. Los próximos niveles llegarán con la siguiente escapada real… ¡a por la próxima!"
+        }
+      };
+      var platforms = [];
+      var DOOR = { x: 0, w: 92, h: 168 };
+      var SWITCHES = [];
+      var enemies = [];
+      var safeT = 0;
 
       var pair, hasKey, memories, keyItem, memItems, doorOpen, doorAnim, particles, camX, toastTimer;
       var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       function freshAnim() { return { legL: 0, legR: 0, legSYL: 1, legSYR: 1, sqX: 1, sqY: 1, tilt: 0, bob: 0 }; }
       var animA = freshAnim(), animD = freshAnim();
 
-      function resetLevel() {
+      function resetLevel(n) {
+        curLevel = n;
+        var L = LEVELS[n];
+        WORLD_W = L.world;
+        platforms = L.platforms;
+        DOOR = { x: L.door.x, w: L.door.w, h: L.door.h };
+        SWITCHES = L.switches.map(function (sx) { return { x: sx, w: 46, pressed: false }; });
+        enemies = L.enemies.map(function (e) {
+          return { type: e.type, x: e.x, min: e.min, max: e.max, speed: e.speed, dir: 1 };
+        });
+        safeT = 0;
         pair = {
-          x: 178, y: FLOOR_Y - 106, w: 106, h: 106,
+          x: L.spawnX, y: FLOOR_Y - 106, w: 106, h: 106,
           vx: 0, vy: 0, onGround: true, face: 1, walkT: 0,
           stepPhase: 0, airT: 0, landT: 999, jumpT: 999, wasGround: true, stepDustT: 0
         };
@@ -672,21 +822,25 @@
         doorAnim = 0;
         camX = 0;
         particles = [];
-        keyItem = { x: 786, y: 206, got: false };
-        memItems = [
-          { x: 352, y: 330, got: false, name: "la foto junto a la chimenea" },
-          { x: 1042, y: 336, got: false, name: "la foto en la habitación" },
-          { x: 1278, y: 256, got: false, name: "la foto desde la repisa" }
-        ];
-        SWITCHES.forEach(function (s) { s.pressed = false; });
+        keyItem = { x: L.key.x, y: L.key.y, got: false };
+        memItems = L.memories.map(function (m) { return { x: m.x, y: m.y, got: false, name: m.name }; });
+        paintLevel(n);
+        document.getElementById("footNote").textContent = "Nivel " + n + " · " + L.name + " — Anita y Dani en Sigüenza";
         updateHUD();
-        setObjective("Buscad la llave y los 3 recuerdos de la escapada");
+        setObjective("Buscad la llave y los " + memItems.length + " recuerdos de la escapada");
       }
 
-      // ---------- Escenario prerenderizado (casa de piedra) ----------
+      // ---------- Escenarios prerenderizados (uno por nivel) ----------
       var bgCanvas = document.createElement("canvas");
-      bgCanvas.width = WORLD_W; bgCanvas.height = VH;
-      (function paintBackground() {
+      function paintLevel(n) {
+        bgCanvas.width = LEVELS[n].world;
+        bgCanvas.height = 540;
+        if (n === 2) paintCastle();
+        else if (n === 3) paintCathedral();
+        else if (n === 4) paintStreets();
+        else paintHouse();
+      }
+      function paintHouse() {
         var g = bgCanvas.getContext("2d");
         // Pared base
         var wall = g.createLinearGradient(0, 0, 0, FLOOR_Y);
@@ -812,7 +966,346 @@
         glow.addColorStop(1, "rgba(255,190,110,0)");
         g.fillStyle = glow;
         g.fillRect(0, 0, WORLD_W, VH);
-      })();
+      }
+
+      function heartOn(g, x, y, s, color) {
+        g.save();
+        g.translate(x, y); g.scale(s, s);
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(0, 9);
+        g.bezierCurveTo(-11, -1, -7, -10, 0, -5.5);
+        g.bezierCurveTo(7, -10, 11, -1, 0, 9);
+        g.fill();
+        g.restore();
+      }
+
+      // ---------- Nivel 2: el castillo de los obispos ----------
+      function paintCastle() {
+        var g = bgCanvas.getContext("2d");
+        var W = WORLD_W, FH = 540;
+        var wall = g.createLinearGradient(0, 0, 0, FLOOR_Y);
+        wall.addColorStop(0, "#434655"); wall.addColorStop(0.7, "#3a3d4c"); wall.addColorStop(1, "#333644");
+        g.fillStyle = wall; g.fillRect(0, 0, W, FLOOR_Y);
+        var seed = 13;
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        var tones = ["#565a6b", "#4d5162", "#5d6172", "#484c5c", "#525666"];
+        var rowH = 58;
+        for (var ry = 4; ry < FLOOR_Y - 8; ry += rowH) {
+          var off = ((ry / rowH) % 2) * 70;
+          for (var rx = -80 + off; rx < W; rx += 138 + rnd() * 22) {
+            var sw = 122 + rnd() * 30, sh = rowH - 8;
+            g.fillStyle = tones[Math.floor(rnd() * tones.length)];
+            g.beginPath(); g.roundRect(rx, ry + rnd() * 3, sw, sh, 8); g.fill();
+            g.fillStyle = "rgba(255,235,200,0.07)";
+            g.beginPath(); g.roundRect(rx + 5, ry + 4, sw - 10, sh * 0.35, 6); g.fill();
+          }
+        }
+        // Almenas en lo alto
+        g.fillStyle = "#2b2e3a";
+        for (var bx = 0; bx < W; bx += 92) g.fillRect(bx, 0, 46, 26);
+        // Ventanas ojivales con el atardecer fuera
+        [640, 1680].forEach(function (wx) {
+          g.save();
+          g.beginPath();
+          g.moveTo(wx, 250); g.lineTo(wx, 110);
+          g.quadraticCurveTo(wx, 52, wx + 45, 52);
+          g.quadraticCurveTo(wx + 90, 52, wx + 90, 110);
+          g.lineTo(wx + 90, 250); g.closePath(); g.clip();
+          var sky = g.createLinearGradient(0, 50, 0, 250);
+          sky.addColorStop(0, "#f7b267"); sky.addColorStop(0.6, "#e76f51"); sky.addColorStop(1, "#9c4a6e");
+          g.fillStyle = sky; g.fillRect(wx, 50, 90, 200);
+          g.fillStyle = "#ffe9b8";
+          g.beginPath(); g.arc(wx + 58, 108, 15, 0, Math.PI * 2); g.fill();
+          g.restore();
+          g.strokeStyle = "#23252f"; g.lineWidth = 7;
+          g.beginPath();
+          g.moveTo(wx, 250); g.lineTo(wx, 110);
+          g.quadraticCurveTo(wx, 52, wx + 45, 52);
+          g.quadraticCurveTo(wx + 90, 52, wx + 90, 110);
+          g.lineTo(wx + 90, 250); g.stroke();
+          var spill = g.createLinearGradient(0, 250, 0, FLOOR_Y);
+          spill.addColorStop(0, "rgba(255,170,90,0.20)"); spill.addColorStop(1, "rgba(255,170,90,0)");
+          g.fillStyle = spill;
+          g.beginPath();
+          g.moveTo(wx + 6, 250); g.lineTo(wx + 84, 250); g.lineTo(wx + 130, FLOOR_Y); g.lineTo(wx - 40, FLOOR_Y);
+          g.closePath(); g.fill();
+        });
+        // Estandartes con corazón dorado
+        [330, 1130, 1980].forEach(function (bx2, bi) {
+          g.fillStyle = "#23252f"; g.fillRect(bx2 - 34, 24, 68, 6);
+          g.fillStyle = bi % 2 ? "#8e2f45" : "#a03a30";
+          g.beginPath();
+          g.moveTo(bx2 - 27, 30); g.lineTo(bx2 + 27, 30); g.lineTo(bx2 + 27, 168);
+          g.lineTo(bx2, 146); g.lineTo(bx2 - 27, 168);
+          g.closePath(); g.fill();
+          heartOn(g, bx2, 84, 1.5, "#ffc95e");
+        });
+        // Antorchas (la llama se anima en el bucle)
+        LEVELS[2].fxTorches.forEach(function (tx) {
+          g.fillStyle = "#23252f";
+          g.fillRect(tx - 3, 216, 6, 34);
+          g.beginPath();
+          g.moveTo(tx - 11, 216); g.lineTo(tx + 11, 216); g.lineTo(tx + 6, 204); g.lineTo(tx - 6, 204);
+          g.closePath(); g.fill();
+          g.fillStyle = "#4a2c17"; g.fillRect(tx - 6, 196, 12, 9);
+        });
+        // Suelo de losas
+        var fl = g.createLinearGradient(0, FLOOR_Y, 0, FH);
+        fl.addColorStop(0, "#5a5c66"); fl.addColorStop(1, "#3a3b44");
+        g.fillStyle = fl; g.fillRect(0, FLOOR_Y, W, FH - FLOOR_Y);
+        g.fillStyle = "#7a7d88"; g.fillRect(0, FLOOR_Y, W, 4);
+        g.strokeStyle = "rgba(20,20,28,0.6)"; g.lineWidth = 2.2;
+        for (var sx2 = 0; sx2 < W; sx2 += 128) {
+          g.beginPath(); g.moveTo(sx2, FLOOR_Y + 4); g.lineTo(sx2 - 14, FH); g.stroke();
+        }
+        g.beginPath(); g.moveTo(0, FLOOR_Y + 36); g.lineTo(W, FLOOR_Y + 36); g.stroke();
+        // Alfombra hacia la puerta
+        g.fillStyle = "#8e2f45";
+        g.beginPath(); g.roundRect(1930, FLOOR_Y + 42, 480, 22, 10); g.fill();
+        g.fillStyle = "#c4556e";
+        g.beginPath(); g.roundRect(1946, FLOOR_Y + 47, 448, 12, 6); g.fill();
+        // Plataformas de piedra
+        platforms.forEach(function (p) {
+          g.fillStyle = "#3f424e";
+          g.fillRect(p.x + 14, p.y + p.h, 14, 24);
+          g.fillRect(p.x + p.w - 28, p.y + p.h, 14, 24);
+          var pg = g.createLinearGradient(0, p.y, 0, p.y + p.h);
+          pg.addColorStop(0, "#7d808c"); pg.addColorStop(1, "#585b66");
+          g.fillStyle = pg;
+          g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, 5); g.fill();
+          g.strokeStyle = "rgba(18,18,26,0.55)"; g.lineWidth = 2;
+          g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, 5); g.stroke();
+          g.strokeStyle = "rgba(255,230,190,0.28)"; g.lineWidth = 1.4;
+          g.beginPath(); g.moveTo(p.x + 7, p.y + 5); g.lineTo(p.x + p.w - 7, p.y + 5); g.stroke();
+        });
+        // Marco de la puerta: arco de piedra
+        g.fillStyle = "#6d707c";
+        g.beginPath(); g.roundRect(DOOR.x - 14, FLOOR_Y - DOOR.h - 16, DOOR.w + 28, DOOR.h + 16, 14); g.fill();
+        g.fillStyle = "#151312";
+        g.fillRect(DOOR.x, FLOOR_Y - DOOR.h, DOOR.w, DOOR.h);
+        var glow2 = g.createRadialGradient(W / 2, 140, 80, W / 2, 140, 1400);
+        glow2.addColorStop(0, "rgba(255,180,100,0.10)"); glow2.addColorStop(1, "rgba(255,180,100,0)");
+        g.fillStyle = glow2; g.fillRect(0, 0, W, FH);
+      }
+
+      // ---------- Nivel 3: la catedral (Fortis Seguntina) ----------
+      function paintCathedral() {
+        var g = bgCanvas.getContext("2d");
+        var W = WORLD_W, FH = 540;
+        var wall = g.createLinearGradient(0, 0, 0, FLOOR_Y);
+        wall.addColorStop(0, "#413d58"); wall.addColorStop(0.7, "#332f47"); wall.addColorStop(1, "#2a2739");
+        g.fillStyle = wall; g.fillRect(0, 0, W, FLOOR_Y);
+        var seed = 29;
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        // Columnas
+        for (var cx0 = 150; cx0 < W; cx0 += 470) {
+          g.fillStyle = "#4d4870";
+          g.fillRect(cx0, 30, 36, FLOOR_Y - 30);
+          g.fillStyle = "#5d5684";
+          g.fillRect(cx0 - 7, 22, 50, 18);
+          g.fillRect(cx0 - 7, FLOOR_Y - 26, 50, 26);
+          g.fillStyle = "rgba(0,0,0,0.22)";
+          g.fillRect(cx0 + 28, 30, 8, FLOOR_Y - 30);
+        }
+        // Vidrieras de colores
+        var paneCols = ["#b03a5b", "#3a6ea5", "#e0a83c", "#5b8c5a", "#7a4a9e", "#c96f2e"];
+        [470, 1300, 2130].forEach(function (wx) {
+          g.save();
+          g.beginPath();
+          g.moveTo(wx, 306); g.lineTo(wx, 128);
+          g.quadraticCurveTo(wx, 52, wx + 62, 34);
+          g.quadraticCurveTo(wx + 124, 52, wx + 124, 128);
+          g.lineTo(wx + 124, 306); g.closePath(); g.clip();
+          for (var cxp = 0; cxp < 3; cxp++) {
+            for (var cyp = 0; cyp < 5; cyp++) {
+              g.fillStyle = paneCols[Math.floor(rnd() * paneCols.length)];
+              g.fillRect(wx + cxp * 42, 30 + cyp * 56, 42, 56);
+            }
+          }
+          g.fillStyle = "rgba(255,240,200,0.25)";
+          g.beginPath(); g.arc(wx + 62, 92, 26, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "rgba(24,20,36,0.85)"; g.lineWidth = 5;
+          for (var gx = 0; gx <= 3; gx++) {
+            g.beginPath(); g.moveTo(wx + gx * 42, 30); g.lineTo(wx + gx * 42, 306); g.stroke();
+          }
+          for (var gy = 0; gy <= 5; gy++) {
+            g.beginPath(); g.moveTo(wx, 30 + gy * 56); g.lineTo(wx + 124, 30 + gy * 56); g.stroke();
+          }
+          g.restore();
+          g.strokeStyle = "#1d1b28"; g.lineWidth = 8;
+          g.beginPath();
+          g.moveTo(wx, 306); g.lineTo(wx, 128);
+          g.quadraticCurveTo(wx, 52, wx + 62, 34);
+          g.quadraticCurveTo(wx + 124, 52, wx + 124, 128);
+          g.lineTo(wx + 124, 306); g.stroke();
+          var spill = g.createLinearGradient(0, 306, 0, FLOOR_Y);
+          spill.addColorStop(0, "rgba(190,160,255,0.13)"); spill.addColorStop(1, "rgba(190,160,255,0)");
+          g.fillStyle = spill;
+          g.beginPath();
+          g.moveTo(wx + 8, 306); g.lineTo(wx + 116, 306); g.lineTo(wx + 160, FLOOR_Y); g.lineTo(wx - 36, FLOOR_Y);
+          g.closePath(); g.fill();
+        });
+        // Cirios (la llama y el halo se animan en el bucle)
+        LEVELS[3].fxCandles.forEach(function (cx) {
+          g.fillStyle = "#241f33";
+          g.beginPath(); g.roundRect(cx - 26, FLOOR_Y - 6, 52, 8, 3); g.fill();
+          g.fillStyle = "#efe6d0";
+          g.fillRect(cx - 13, FLOOR_Y - 24, 6, 20);
+          g.fillRect(cx - 3, FLOOR_Y - 32, 6, 28);
+          g.fillRect(cx + 7, FLOOR_Y - 21, 6, 17);
+        });
+        // Suelo de piedra con damero suave
+        var fl = g.createLinearGradient(0, FLOOR_Y, 0, FH);
+        fl.addColorStop(0, "#504c63"); fl.addColorStop(1, "#373445");
+        g.fillStyle = fl; g.fillRect(0, FLOOR_Y, W, FH - FLOOR_Y);
+        g.fillStyle = "rgba(255,235,200,0.10)"; g.fillRect(0, FLOOR_Y, W, 4);
+        g.fillStyle = "rgba(255,255,255,0.05)";
+        for (var tx0 = 0; tx0 < W; tx0 += 240) g.fillRect(tx0, FLOOR_Y + 4, 120, FH - FLOOR_Y);
+        g.strokeStyle = "rgba(16,14,26,0.55)"; g.lineWidth = 2.2;
+        for (var sx3 = 0; sx3 < W; sx3 += 120) {
+          g.beginPath(); g.moveTo(sx3, FLOOR_Y + 4); g.lineTo(sx3 - 10, FH); g.stroke();
+        }
+        g.beginPath(); g.moveTo(0, FLOOR_Y + 36); g.lineTo(W, FLOOR_Y + 36); g.stroke();
+        // Plataformas de piedra clara con filo dorado
+        platforms.forEach(function (p) {
+          g.fillStyle = "#3a3650";
+          g.fillRect(p.x + 14, p.y + p.h, 12, 22);
+          g.fillRect(p.x + p.w - 26, p.y + p.h, 12, 22);
+          var pg = g.createLinearGradient(0, p.y, 0, p.y + p.h);
+          pg.addColorStop(0, "#9893ab"); pg.addColorStop(1, "#6d6880");
+          g.fillStyle = pg;
+          g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, 5); g.fill();
+          g.fillStyle = "#d99a26"; g.fillRect(p.x + 4, p.y + 2.5, p.w - 8, 2.4);
+          g.strokeStyle = "rgba(16,14,26,0.5)"; g.lineWidth = 2;
+          g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, 5); g.stroke();
+        });
+        // Puerta: arco ojival de piedra
+        g.fillStyle = "#5d5972";
+        g.beginPath();
+        g.moveTo(DOOR.x - 14, FLOOR_Y);
+        g.lineTo(DOOR.x - 14, FLOOR_Y - DOOR.h + 26);
+        g.quadraticCurveTo(DOOR.x - 14, FLOOR_Y - DOOR.h - 22, DOOR.x + DOOR.w / 2, FLOOR_Y - DOOR.h - 34);
+        g.quadraticCurveTo(DOOR.x + DOOR.w + 14, FLOOR_Y - DOOR.h - 22, DOOR.x + DOOR.w + 14, FLOOR_Y - DOOR.h + 26);
+        g.lineTo(DOOR.x + DOOR.w + 14, FLOOR_Y);
+        g.closePath(); g.fill();
+        g.fillStyle = "#12101c";
+        g.fillRect(DOOR.x, FLOOR_Y - DOOR.h, DOOR.w, DOOR.h);
+        var glow3 = g.createRadialGradient(W / 2, 130, 80, W / 2, 130, 1400);
+        glow3.addColorStop(0, "rgba(200,170,255,0.10)"); glow3.addColorStop(1, "rgba(200,170,255,0)");
+        g.fillStyle = glow3; g.fillRect(0, 0, W, FH);
+      }
+
+      // ---------- Nivel 4: las calles de Sigüenza al atardecer ----------
+      function paintStreets() {
+        var g = bgCanvas.getContext("2d");
+        var W = WORLD_W, FH = 540;
+        var seed = 47;
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        // Cielo del atardecer
+        var sky = g.createLinearGradient(0, 0, 0, FLOOR_Y);
+        sky.addColorStop(0, "#5d3a6e"); sky.addColorStop(0.45, "#b6546e");
+        sky.addColorStop(0.78, "#f0975c"); sky.addColorStop(1, "#f7b267");
+        g.fillStyle = sky; g.fillRect(0, 0, W, FLOOR_Y);
+        g.fillStyle = "#ffe9b8";
+        g.beginPath(); g.arc(430, 316, 27, 0, Math.PI * 2); g.fill();
+        var sun = g.createRadialGradient(430, 316, 10, 430, 316, 150);
+        sun.addColorStop(0, "rgba(255,210,130,0.5)"); sun.addColorStop(1, "rgba(255,210,130,0)");
+        g.fillStyle = sun; g.fillRect(280, 166, 300, 300);
+        // Siluetas lejanas: el castillo en su cerro y las torres de la catedral
+        g.fillStyle = "rgba(74,40,80,0.85)";
+        g.beginPath();
+        g.moveTo(0, FLOOR_Y); g.lineTo(0, 330);
+        g.quadraticCurveTo(240, 268, 520, 322); g.lineTo(760, FLOOR_Y);
+        g.closePath(); g.fill();
+        g.fillRect(150, 236, 34, 92); g.fillRect(196, 214, 40, 114); g.fillRect(248, 240, 30, 88);
+        g.fillRect(140, 226, 54, 12); g.fillRect(188, 204, 56, 12); g.fillRect(240, 230, 48, 12);
+        g.beginPath();
+        g.moveTo(1760, FLOOR_Y); g.lineTo(1820, 300); g.lineTo(1900, 330); g.lineTo(1980, 296); g.lineTo(2060, FLOOR_Y);
+        g.closePath(); g.fill();
+        g.fillRect(1868, 208, 26, 108); g.fillRect(1936, 196, 30, 122);
+        g.beginPath(); g.moveTo(1862, 208); g.lineTo(1881, 176); g.lineTo(1900, 208); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(1930, 196); g.lineTo(1951, 160); g.lineTo(1972, 196); g.closePath(); g.fill();
+        // Fachadas de la calle
+        var facades = ["#a8663f", "#96604a", "#b07a4a", "#8a5a44", "#ad7350", "#9c6248"];
+        var fx0 = -10;
+        while (fx0 < W + 10) {
+          var bw = 180 + rnd() * 100;
+          var top = 168 + rnd() * 66;
+          g.fillStyle = facades[Math.floor(rnd() * facades.length)];
+          g.fillRect(fx0, top, bw, FLOOR_Y - top);
+          g.fillStyle = "rgba(60,30,20,0.55)";
+          g.fillRect(fx0, top, bw, 9);
+          g.fillStyle = "rgba(0,0,0,0.13)";
+          g.fillRect(fx0 + bw - 12, top, 12, FLOOR_Y - top);
+          for (var wy = top + 26; wy < FLOOR_Y - 74; wy += 46) {
+            for (var wx2 = fx0 + 16; wx2 < fx0 + bw - 26; wx2 += 38) {
+              var lit = rnd() > 0.45;
+              g.fillStyle = lit ? "#ffd98a" : "rgba(46,24,32,0.85)";
+              g.beginPath(); g.roundRect(wx2, wy, 17, 23, 3); g.fill();
+              g.strokeStyle = "rgba(52,28,16,0.7)"; g.lineWidth = 1.6;
+              g.beginPath(); g.roundRect(wx2, wy, 17, 23, 3); g.stroke();
+              if (lit) { g.fillStyle = "rgba(255,190,90,0.16)"; g.fillRect(wx2 - 4, wy - 4, 25, 31); }
+            }
+          }
+          g.fillStyle = "rgba(43,22,14,0.9)";
+          g.beginPath(); g.roundRect(fx0 + bw / 2 - 15, FLOOR_Y - 62, 30, 62, 6); g.fill();
+          fx0 += bw + 6;
+        }
+        // Farolas (el halo se anima en el bucle)
+        LEVELS[4].fxLamps.forEach(function (lx) {
+          g.strokeStyle = "#2c1e26"; g.lineWidth = 4.5;
+          g.beginPath(); g.moveTo(lx, FLOOR_Y); g.lineTo(lx, 302); g.stroke();
+          g.beginPath(); g.arc(lx, 296, 8, 0, Math.PI * 2); g.stroke();
+        });
+        // Suelo empedrado
+        var fl = g.createLinearGradient(0, FLOOR_Y, 0, FH);
+        fl.addColorStop(0, "#7d5741"); fl.addColorStop(1, "#4e3428");
+        g.fillStyle = fl; g.fillRect(0, FLOOR_Y, W, FH - FLOOR_Y);
+        var cobTones = ["#8a6752", "#7d5c48", "#93755c", "#6e5040"];
+        var rowH2 = 17;
+        for (var ry2 = FLOOR_Y + 3; ry2 < FH - 6; ry2 += rowH2) {
+          var off2 = ((ry2 / rowH2) % 2) * 22;
+          for (var rx2 = -20 + off2; rx2 < W; rx2 += 44) {
+            g.fillStyle = cobTones[Math.floor(rnd() * cobTones.length)];
+            g.beginPath(); g.roundRect(rx2, ry2, 38, rowH2 - 4, 7); g.fill();
+          }
+        }
+        // Plataformas: balcones de madera con toldo a rayas
+        platforms.forEach(function (p) {
+          var pg = g.createLinearGradient(0, p.y, 0, p.y + p.h);
+          pg.addColorStop(0, "#a8743f"); pg.addColorStop(1, "#7c4f27");
+          g.fillStyle = pg;
+          g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, 5); g.fill();
+          g.strokeStyle = "rgba(46,26,10,0.55)"; g.lineWidth = 2;
+          g.beginPath(); g.roundRect(p.x, p.y, p.w, p.h, 5); g.stroke();
+          g.fillStyle = "#4a2c17";
+          g.fillRect(p.x + 10, p.y + p.h, 9, 20);
+          g.fillRect(p.x + p.w - 19, p.y + p.h, 9, 20);
+          var ay = p.y - 66;
+          for (var st2 = 0; st2 < 6; st2++) {
+            g.fillStyle = st2 % 2 ? "#f3e2c7" : "#b03a4e";
+            g.beginPath();
+            g.moveTo(p.x - 8 + st2 * (p.w + 16) / 6, ay);
+            g.lineTo(p.x - 8 + (st2 + 1) * (p.w + 16) / 6, ay);
+            g.lineTo(p.x - 4 + (st2 + 1) * (p.w + 16) / 6, ay + 17);
+            g.lineTo(p.x - 4 + st2 * (p.w + 16) / 6, ay + 17);
+            g.closePath(); g.fill();
+          }
+          g.strokeStyle = "rgba(70,30,30,0.5)"; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(p.x - 8, ay); g.lineTo(p.x + p.w + 8, ay); g.stroke();
+        });
+        // Puerta final: arco de piedra al fondo de la calle
+        g.fillStyle = "#77563f";
+        g.fillRect(DOOR.x - 34, FLOOR_Y - DOOR.h - 44, W - (DOOR.x - 34), DOOR.h + 44);
+        g.fillStyle = "#8a6a50";
+        g.beginPath(); g.roundRect(DOOR.x - 14, FLOOR_Y - DOOR.h - 18, DOOR.w + 28, DOOR.h + 18, 12); g.fill();
+        g.fillStyle = "#191008";
+        g.fillRect(DOOR.x, FLOOR_Y - DOOR.h, DOOR.w, DOOR.h);
+        var glow4 = g.createRadialGradient(W - 300, 120, 60, W - 300, 120, 900);
+        glow4.addColorStop(0, "rgba(255,190,110,0.14)"); glow4.addColorStop(1, "rgba(255,190,110,0)");
+        g.fillStyle = glow4; g.fillRect(0, 0, W, FH);
+      }
 
       // ---------- Audio (pequeños sonidos WebAudio) ----------
       var audioCtx = null;
@@ -835,6 +1328,7 @@
       function sndDoor() { beep(392, 0.25, "sawtooth", 0.05); beep(523, 0.3, "sawtooth", 0.05, 0.15); beep(659, 0.45, "sine", 0.12, 0.3); }
       function sndJump() { beep(300, 0.09, "square", 0.045); }
       function sndLand() { beep(130, 0.09, "sine", 0.07); beep(90, 0.12, "sine", 0.05, 0.03); }
+      function sndCaught() { beep(233, 0.16, "sawtooth", 0.06); beep(155, 0.26, "sawtooth", 0.06, 0.12); }
 
       // ---------- Entrada ----------
       var keys = { left: false, right: false, jump: false };
@@ -874,7 +1368,7 @@
       var elObj = document.getElementById("objective");
       var elToast = document.getElementById("toast");
       function updateHUD() {
-        elMem.textContent = memories + "/3";
+        elMem.textContent = memories + "/" + memItems.length;
         elKeyLabel.textContent = hasKey ? "¡Llave!" : "Sin llave";
         elKeyPill.classList.toggle("got", hasKey);
         elKeyPill.classList.toggle("dim", !hasKey);
@@ -967,7 +1461,7 @@
           if (!m.got && overlaps(body, { x: m.x - 20, y: m.y - 16, w: 40, h: 32 })) {
             m.got = true; memories++; updateHUD(); sndPickup();
             burst(m.x, m.y, "#e2547a");
-            toast("Recuerdo guardado: " + m.name + " (" + memories + "/3)");
+            toast("Recuerdo guardado: " + m.name + " (" + memories + "/" + memItems.length + ")");
             refreshObjective();
           }
         });
@@ -979,10 +1473,10 @@
           s.pressed = feetOnFloor && c > s.x - 10 && c < s.x + s.w + 10;
         });
         if (!doorOpen && SWITCHES[0].pressed && SWITCHES[1].pressed) {
-          if (hasKey && memories >= 3) {
+          if (hasKey && memories >= memItems.length) {
             doorOpen = true; sndDoor();
             toast("¡La puerta se abre! Salid juntos…");
-            setObjective("¡A la puerta! Salid de la casa juntos");
+            setObjective("¡A la puerta! " + LEVELS[curLevel].exitText);
             burst(DOOR.x + DOOR.w / 2, FLOOR_Y - 90, "#ffc95e");
           } else {
             setObjective("Los interruptores funcionan… pero falta " + missingText());
@@ -994,6 +1488,29 @@
           var doorZone = { x: DOOR.x + 6, y: FLOOR_Y - DOOR.h, w: DOOR.w - 12, h: DOOR.h };
           if (overlaps(body, doorZone)) { winLevel(); return; }
         }
+        // Patrullas (guardia y sombras): patrullan el suelo de un lado a
+        // otro; si tocan a la pareja, esta vuelve al inicio del nivel,
+        // pero conserva la llave y los recuerdos recogidos.
+        if (safeT > 0) safeT -= dt;
+        enemies.forEach(function (e) {
+          e.x += e.dir * e.speed;
+          if (e.x > e.max) { e.x = e.max; e.dir = -1; }
+          if (e.x < e.min) { e.x = e.min; e.dir = 1; }
+          if (safeT <= 0 && !doorOpen) {
+            var eb = { x: e.x - 15, y: FLOOR_Y - 80, w: 30, h: 80 };
+            if (overlaps(body, eb)) {
+              safeT = 1500;
+              pair.x = LEVELS[curLevel].spawnX;
+              pair.y = FLOOR_Y - pair.h;
+              pair.vx = 0; pair.vy = 0;
+              camX = Math.max(0, Math.min(WORLD_W - VW, pair.x + pair.w / 2 - VW / 2));
+              sndCaught();
+              toast(e.type === "guard"
+                ? "¡El guardia os ha visto! Volvéis al inicio, pero conserváis lo recogido"
+                : "¡La sombra os ha alcanzado! Volvéis al inicio, pero conserváis lo recogido", 2500);
+            }
+          }
+        });
         // Cámara
         var target = pair.x + pair.w / 2 - VW / 2;
         if (target < 0) target = 0;
@@ -1009,13 +1526,14 @@
       function missingText() {
         var falta = [];
         if (!hasKey) falta.push("la llave");
-        if (memories < 3) falta.push((3 - memories) + (memories === 2 ? " recuerdo" : " recuerdos"));
+        var quedan = memItems.length - memories;
+        if (quedan > 0) falta.push(quedan + (quedan === 1 ? " recuerdo" : " recuerdos"));
         return falta.join(" y ");
       }
       function refreshObjective() {
-        if (doorOpen) { setObjective("¡A la puerta! Salid de la casa juntos"); return; }
-        if (hasKey && memories >= 3) setObjective("Colocaos cada uno sobre un interruptor, junto a la puerta");
-        else setObjective("Buscad " + missingText() + " por la casa");
+        if (doorOpen) { setObjective("¡A la puerta! " + LEVELS[curLevel].exitText); return; }
+        if (hasKey && memories >= memItems.length) setObjective("Colocaos cada uno sobre un interruptor, junto a la puerta");
+        else setObjective("Buscad " + missingText() + " " + LEVELS[curLevel].place);
       }
       function dust(x, y, n) {
         for (var i = 0; i < n; i++) {
@@ -1096,6 +1614,157 @@
         ctx.moveTo(-15, 7); ctx.lineTo(-5, -1); ctx.lineTo(2, 4); ctx.lineTo(8, -2); ctx.lineTo(15, 3); ctx.lineTo(15, 7);
         ctx.closePath(); ctx.fill();
         drawHeart(0, 11.5, 0.55, "#e2547a");
+        ctx.restore();
+      }
+      // ---------- Efectos vivos según el nivel ----------
+      function levelFx(t) {
+        var L = LEVELS[curLevel];
+        if (curLevel === 1) {
+          // Fuego de la chimenea de la casa de piedra
+          var fx = 159, fy = FLOOR_Y;
+          for (var i = 0; i < 3; i++) {
+            var fl = 26 + Math.sin(t * 0.012 + i * 2.1) * 8 + i * 9;
+            var grad = ctx.createLinearGradient(0, fy, 0, fy - fl - 22);
+            grad.addColorStop(0, "rgba(255,120,30,0.9)");
+            grad.addColorStop(0.6, "rgba(255,180,60,0.75)");
+            grad.addColorStop(1, "rgba(255,220,120,0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(fx - 15 + i * 13, fy);
+            ctx.quadraticCurveTo(fx - 8 + i * 13, fy - fl * 0.6, fx + i * 12, fy - fl - 16);
+            ctx.quadraticCurveTo(fx + 8 + i * 12, fy - fl * 0.6, fx + 13 + i * 11, fy);
+            ctx.closePath(); ctx.fill();
+          }
+          var gl0 = ctx.createRadialGradient(fx, fy - 30, 8, fx, fy - 30, 150);
+          gl0.addColorStop(0, "rgba(255,160,70,0.20)");
+          gl0.addColorStop(1, "rgba(255,160,70,0)");
+          ctx.fillStyle = gl0;
+          ctx.fillRect(fx - 160, fy - 190, 320, 200);
+        } else if (curLevel === 2) {
+          // Llamas de las antorchas del castillo
+          L.fxTorches.forEach(function (tx, i) {
+            var fy2 = 200;
+            for (var k = 0; k < 2; k++) {
+              var fl2 = 20 + Math.sin(t * 0.013 + i * 1.7 + k * 2.2) * 6 + k * 8;
+              var gr = ctx.createLinearGradient(0, fy2, 0, fy2 - fl2 - 16);
+              gr.addColorStop(0, "rgba(255,120,30,0.9)");
+              gr.addColorStop(0.6, "rgba(255,180,60,0.7)");
+              gr.addColorStop(1, "rgba(255,220,120,0)");
+              ctx.fillStyle = gr;
+              ctx.beginPath();
+              ctx.moveTo(tx - 8 + k * 7, fy2);
+              ctx.quadraticCurveTo(tx - 4 + k * 7, fy2 - fl2 * 0.6, tx + k * 6, fy2 - fl2 - 12);
+              ctx.quadraticCurveTo(tx + 5 + k * 6, fy2 - fl2 * 0.6, tx + 7 + k * 6, fy2);
+              ctx.closePath(); ctx.fill();
+            }
+            var gl = ctx.createRadialGradient(tx, fy2 - 14, 6, tx, fy2 - 14, 110);
+            gl.addColorStop(0, "rgba(255,160,70,0.20)");
+            gl.addColorStop(1, "rgba(255,160,70,0)");
+            ctx.fillStyle = gl;
+            ctx.fillRect(tx - 110, fy2 - 124, 220, 150);
+          });
+        } else if (curLevel === 3) {
+          // Halo tembloroso de los cirios de la catedral
+          L.fxCandles.forEach(function (cx, i) {
+            var flick = 0.75 + Math.sin(t * 0.011 + i * 2.3) * 0.25;
+            var gl2 = ctx.createRadialGradient(cx, FLOOR_Y - 26, 4, cx, FLOOR_Y - 26, 74);
+            gl2.addColorStop(0, "rgba(255,190,90," + (0.30 * flick).toFixed(3) + ")");
+            gl2.addColorStop(1, "rgba(255,190,90,0)");
+            ctx.fillStyle = gl2;
+            ctx.fillRect(cx - 74, FLOOR_Y - 100, 148, 104);
+            ctx.fillStyle = "rgba(255,214,120,0.95)";
+            [-10, 0, 10].forEach(function (o, j) {
+              var fh = [16, 24, 13][j];
+              ctx.beginPath();
+              ctx.ellipse(cx + o, FLOOR_Y - fh - 6 + Math.sin(t * 0.02 + j + i) * 1.2, 2.6, 4.6, 0, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          });
+        } else {
+          // Farolas encendidas y polvo dorado del atardecer
+          L.fxLamps.forEach(function (lx, i) {
+            var flick2 = 0.85 + Math.sin(t * 0.007 + i * 1.9) * 0.15;
+            var gl3 = ctx.createRadialGradient(lx, 296, 6, lx, 296, 105);
+            gl3.addColorStop(0, "rgba(255,205,110," + (0.34 * flick2).toFixed(3) + ")");
+            gl3.addColorStop(1, "rgba(255,205,110,0)");
+            ctx.fillStyle = gl3;
+            ctx.fillRect(lx - 105, 191, 210, 210);
+            ctx.fillStyle = "#ffe6ae";
+            ctx.beginPath(); ctx.arc(lx, 296, 6, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = "rgba(255,220,150,0.5)";
+          for (var m = 0; m < 26; m++) {
+            var mx = (m * 149 + Math.sin(t * 0.0004 + m * 1.7) * 24 + WORLD_W) % WORLD_W;
+            var my = 110 + ((m * 83) % 300) + Math.cos(t * 0.0006 + m) * 12;
+            ctx.globalAlpha = 0.16 + 0.14 * Math.sin(t * 0.001 + m * 2.1);
+            ctx.beginPath(); ctx.arc(mx, my, 1.8, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+      // ---------- Patrullas: el guardia del castillo y las sombras ----------
+      function drawEnemy(e, t) {
+        var cx = e.x;
+        var floatY = e.type === "shadow" ? Math.sin(t * 0.004 + e.x * 0.03) * 3 : 0;
+        var base = FLOOR_Y + floatY;
+        ctx.save();
+        ctx.fillStyle = "rgba(12,6,3,0.35)";
+        ctx.beginPath(); ctx.ellipse(cx, FLOOR_Y + 7, 25, 6, 0, 0, Math.PI * 2); ctx.fill();
+        if (e.type === "guard") {
+          var sway = Math.sin(t * 0.007 + e.x * 0.05) * 2.5;
+          // Pies que se arrastran al patrullar
+          ctx.fillStyle = "#2e1a20";
+          var st = Math.sin(t * 0.016) * 5;
+          ctx.beginPath(); ctx.ellipse(cx - 8 + st, FLOOR_Y - 2, 7, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx + 8 - st, FLOOR_Y - 2, 7, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+          // Capa
+          ctx.fillStyle = "#63323b";
+          ctx.beginPath();
+          ctx.moveTo(cx - 19 + sway * 0.4, base);
+          ctx.quadraticCurveTo(cx - 21, base - 40, cx - 12, base - 58);
+          ctx.lineTo(cx + 12, base - 58);
+          ctx.quadraticCurveTo(cx + 21, base - 40, cx + 19 - sway * 0.4, base);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "rgba(255,190,120,0.10)";
+          ctx.fillRect(cx - 12, base - 58, 5, 56);
+          // Capucha y cara en penumbra, con los ojos brillando
+          ctx.fillStyle = "#4a232c";
+          ctx.beginPath(); ctx.arc(cx + sway * 0.5, base - 66, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#1d1016";
+          ctx.beginPath(); ctx.ellipse(cx + sway * 0.5, base - 63, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffd98a";
+          ctx.beginPath(); ctx.arc(cx - 3.5 + sway * 0.5, base - 65, 1.7, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 3.5 + sway * 0.5, base - 65, 1.7, 0, Math.PI * 2); ctx.fill();
+          // Farol en la mano, hacia donde patrulla
+          var lx = cx + e.dir * 25, ly = base - 40 + Math.sin(t * 0.009) * 2;
+          var gl = ctx.createRadialGradient(lx, ly, 3, lx, ly, 44);
+          gl.addColorStop(0, "rgba(255,200,100,0.5)"); gl.addColorStop(1, "rgba(255,200,100,0)");
+          ctx.fillStyle = gl; ctx.fillRect(lx - 44, ly - 44, 88, 88);
+          ctx.strokeStyle = "#241016"; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(cx + e.dir * 13, base - 52); ctx.lineTo(lx, ly - 9); ctx.stroke();
+          ctx.fillStyle = "#ffca6a";
+          ctx.beginPath(); ctx.roundRect(lx - 5.5, ly - 7, 11, 14, 3); ctx.fill();
+          ctx.strokeStyle = "#241016"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.roundRect(lx - 5.5, ly - 7, 11, 14, 3); ctx.stroke();
+        } else {
+          // Sombra: figura oscura de bordes ondulados y ojos ámbar
+          var wob = Math.sin(t * 0.006 + e.x * 0.04) * 2;
+          ctx.fillStyle = "rgba(22,14,38,0.88)";
+          ctx.beginPath();
+          ctx.moveTo(cx - 17, base);
+          ctx.quadraticCurveTo(cx - 19, base - 44, cx - 10, base - 62);
+          ctx.quadraticCurveTo(cx, base - 76, cx + 10, base - 62);
+          ctx.quadraticCurveTo(cx + 19, base - 44, cx + 17, base);
+          ctx.quadraticCurveTo(cx + 9, base - 6 + wob, cx + 3, base);
+          ctx.quadraticCurveTo(cx - 3, base - 6 - wob, cx - 9, base);
+          ctx.quadraticCurveTo(cx - 14, base - 5 + wob, cx - 17, base);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#ffb347";
+          ctx.shadowColor = "rgba(255,179,71,0.9)"; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.ellipse(cx - 5, base - 60, 2.6, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx + 5, base - 60, 2.6, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        }
         ctx.restore();
       }
       // ---------- Animación de la pareja ----------
@@ -1205,8 +1874,8 @@
           // debajo se prolonga el suelo de madera hasta llenar la pantalla.
           ctx.drawImage(bgCanvas, cam, 0, VW, 540, 0, 0, VW, 540);
           var fg = ctx.createLinearGradient(0, 540, 0, VH);
-          fg.addColorStop(0, "#5f3a1e");
-          fg.addColorStop(1, "#3a2310");
+          fg.addColorStop(0, LEVELS[curLevel].extTop);
+          fg.addColorStop(1, LEVELS[curLevel].extBot);
           ctx.fillStyle = fg;
           ctx.fillRect(0, 540, VW, VH - 540);
           ctx.strokeStyle = "rgba(46,26,10,0.55)";
@@ -1220,31 +1889,11 @@
         }
         ctx.save();
         ctx.translate(-cam, 0);
-        // Fuego de la chimenea
-        (function fire() {
-          var fx = 159, fy = FLOOR_Y;
-          for (var i = 0; i < 3; i++) {
-            var fl = 26 + Math.sin(t * 0.012 + i * 2.1) * 8 + i * 9;
-            var grad = ctx.createLinearGradient(0, fy, 0, fy - fl - 22);
-            grad.addColorStop(0, "rgba(255,120,30,0.9)");
-            grad.addColorStop(0.6, "rgba(255,180,60,0.75)");
-            grad.addColorStop(1, "rgba(255,220,120,0)");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.moveTo(fx - 15 + i * 13, fy);
-            ctx.quadraticCurveTo(fx - 8 + i * 13, fy - fl * 0.6, fx + i * 12, fy - fl - 16);
-            ctx.quadraticCurveTo(fx + 8 + i * 12, fy - fl * 0.6, fx + 13 + i * 11, fy);
-            ctx.closePath(); ctx.fill();
-          }
-          var gl = ctx.createRadialGradient(fx, fy - 30, 8, fx, fy - 30, 150);
-          gl.addColorStop(0, "rgba(255,160,70,0.20)");
-          gl.addColorStop(1, "rgba(255,160,70,0)");
-          ctx.fillStyle = gl;
-          ctx.fillRect(fx - 160, fy - 190, 320, 200);
-        })();
+        // Efectos vivos del nivel (fuego, antorchas, cirios, farolas)
+        levelFx(t);
         // Interruptores
         SWITCHES.forEach(function (s) {
-          var ready = hasKey && memories >= 3;
+          var ready = hasKey && memories >= memItems.length;
           ctx.save();
           ctx.fillStyle = s.pressed ? "#9ccf3f" : (ready ? "#c98a3d" : "#7a5a38");
           ctx.strokeStyle = s.pressed ? "#e4ffb0" : "#3c2312";
@@ -1288,13 +1937,15 @@
           ctx.fillRect(DOOR.x + DOOR.w - 18.5, FLOOR_Y - DOOR.h / 2 + 10, 5, 9);
           ctx.restore();
           // Corazón sobre la puerta cuando todo está listo
-          if (hasKey && memories >= 3 && !doorOpen) {
+          if (hasKey && memories >= memItems.length && !doorOpen) {
             drawHeart(DOOR.x + DOOR.w / 2, FLOOR_Y - DOOR.h - 26 + Math.sin(t * 0.005) * 3, 1.15, "#e2547a");
           }
         })();
         // Objetos
         if (!keyItem.got) drawKey(keyItem.x, keyItem.y, t);
         memItems.forEach(function (m) { if (!m.got) drawMemory(m, t); });
+        // Patrullas del nivel
+        enemies.forEach(function (e) { drawEnemy(e, t); });
         // Sombra de la pareja: se pega a la superficie que haya debajo y
         // se encoge y aclara cuanto más alto está el salto.
         var feet = pair.y + pair.h;
@@ -1356,30 +2007,46 @@
         touch.classList.toggle("on", playing);
         elObj.classList.toggle("on", playing);
       }
-      function startGame() {
-        resetLevel();
+      function startGame(n) {
+        resetLevel(n || 1);
         state = "playing";
         show(null);
-        toast("¡Bienvenidos a la casa de piedra!", 2000);
+        toast(LEVELS[curLevel].welcome, 2000);
       }
       function openMap(from) {
         mapFrom = from;
         state = "map";
-        document.getElementById("casaDone").style.display = levelDone ? "inline-block" : "none";
-        document.getElementById("casaBr").style.display = levelDone ? "block" : "none";
+        document.getElementById("casaDone").style.display = doneLevels[1] ? "inline-block" : "none";
+        document.getElementById("casaBr").style.display = doneLevels[1] ? "block" : "none";
+        [2, 3, 4].forEach(function (n) {
+          document.getElementById("doneBadge" + n).style.display = doneLevels[n] ? "inline-block" : "none";
+          document.getElementById("doneBr" + n).style.display = doneLevels[n] ? "block" : "none";
+        });
         show(scrMap);
       }
       function winLevel() {
         state = "won";
-        levelDone = true;
+        doneLevels[curLevel] = true;
+        var L = LEVELS[curLevel];
+        document.getElementById("winKicker").textContent = L.winKicker;
+        document.getElementById("winTitle").textContent = L.winTitle;
+        document.getElementById("winSub").textContent = L.winSub;
+        document.getElementById("btnNext").textContent = curLevel < 4 ? "Siguiente nivel" : "Ver el mapa de Sigüenza";
         sndKey(); beep(659, 0.18, "sine", 0.12, 0.15); beep(784, 0.3, "sine", 0.12, 0.3);
         show(scrWin);
       }
-      document.getElementById("btnPlay").addEventListener("click", startGame);
-      document.getElementById("btnPlayMap").addEventListener("click", startGame);
+      document.getElementById("btnPlay").addEventListener("click", function () { startGame(1); });
+      document.getElementById("btnPlayMap").addEventListener("click", function () { startGame(1); });
+      document.getElementById("btnPlay2").addEventListener("click", function () { startGame(2); });
+      document.getElementById("btnPlay3").addEventListener("click", function () { startGame(3); });
+      document.getElementById("btnPlay4").addEventListener("click", function () { startGame(4); });
       document.getElementById("btnMap").addEventListener("click", function () { openMap("menu"); });
-      document.getElementById("btnSeeMap").addEventListener("click", function () { openMap("win"); });
-      document.getElementById("btnAgain").addEventListener("click", startGame);
+      document.getElementById("btnNext").addEventListener("click", function () {
+        if (curLevel < 4) startGame(curLevel + 1);
+        else openMap("win");
+      });
+      document.getElementById("btnWinMap").addEventListener("click", function () { openMap("win"); });
+      document.getElementById("btnAgain").addEventListener("click", function () { startGame(curLevel); });
       document.getElementById("btnBackFromMap").addEventListener("click", function () {
         if (mapFrom === "win") { state = "won"; show(scrWin); }
         else { state = "menu"; show(scrStart); }
@@ -1416,7 +2083,7 @@
         document.getElementById("loadMsg").style.display = "none";
         document.getElementById("startBtns").style.display = "flex";
         state = "menu";
-        resetLevel();
+        resetLevel(1);
         requestAnimationFrame(loop);
       });
     </script>
