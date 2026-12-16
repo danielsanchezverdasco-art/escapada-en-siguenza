@@ -556,6 +556,44 @@
         .tbtn.jump { width: 94px; height: 94px; font-size: 17px; }
         .touch { padding: 0 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       }
+    
+      /* ---------- Nivel secreto de Reyes ---------- */
+      #reyesOverlay{position:fixed;inset:0;z-index:999;background:radial-gradient(900px 600px at 50% -10%,#2b2a6b 0%,transparent 60%),linear-gradient(180deg,#14143d 0%,#241036 55%,#170d07 100%);color:#fff7ee;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+      #reyesOverlay.on{display:block}
+      .reyes-stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+      .reyes-stars i{position:absolute;border-radius:50%;background:#ffe9a8;animation:reyesTwinkle 2.6s ease-in-out infinite}
+      @keyframes reyesTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+      .reyes-snow{position:fixed;inset:-10% 0 0;pointer-events:none;background-image:radial-gradient(circle,#fff 1.4px,transparent 1.8px),radial-gradient(circle,#fff 1px,transparent 1.4px);background-size:130px 170px,90px 120px;opacity:.5;animation:reyesSnow 14s linear infinite}
+      @keyframes reyesSnow{to{transform:translateY(170px)}}
+      .reyes-wrap{position:relative;max-width:520px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+      .reyes-kicker{letter-spacing:.28em;text-transform:uppercase;color:#ffc95e;font-weight:800;font-size:12px;margin:6px 0}
+      .reyes-title{font-family:Fredoka,sans-serif;font-size:clamp(32px,9vw,46px);line-height:1.05;margin:4px 0 10px;text-shadow:0 3px 0 #4a1e5c,0 10px 30px rgba(0,0,0,.6)}
+      .reyes-sub{color:#f3d9c8;font-weight:700;line-height:1.55;font-size:16px;margin:0 auto 18px;max-width:420px}
+      .reyes-photo{width:min(330px,86vw);aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:22px;border:3px solid rgba(255,201,94,.75);box-shadow:0 22px 50px rgba(0,0,0,.55);animation:reyesFloat 5s ease-in-out infinite}
+      @keyframes reyesFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
+      .reyes-scene{position:relative;height:300px;margin:8px auto 4px;max-width:460px}
+      .reyes-moon{position:absolute;right:8%;top:0;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,#ffd97a 70%);box-shadow:0 0 44px rgba(255,217,122,.8)}
+      .reyes-moon:after{content:"";position:absolute;left:22px;top:-4px;width:66px;height:66px;border-radius:50%;background:#1b1a4d}
+      .reyes-skyline{position:absolute;left:0;right:0;bottom:26px;width:100%}
+      .reyes-ground{position:absolute;left:-4%;right:-4%;bottom:0;height:44px;background:radial-gradient(60% 100% at 50% 0%,#fdf6ff 0%,#d9d4f5 70%,transparent 100%);border-radius:50%}
+      .reyes-clue{position:absolute;width:76px;height:76px;border:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 38%,rgba(255,233,168,.95),rgba(255,201,94,.25) 62%,transparent 72%);font-size:40px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:reyesBob 2.8s ease-in-out infinite;transition:transform .25s,opacity .25s}
+      .reyes-clue:active{transform:scale(.92)}
+      .reyes-clue.found{opacity:.35;animation:none;transform:scale(.85)}
+      @keyframes reyesBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      .reyes-progress{display:flex;gap:10px;justify-content:center;margin:14px 0}
+      .reyes-progress span{width:14px;height:14px;border-radius:50%;border:2px solid #ffc95e;background:transparent;transition:background .3s}
+      .reyes-progress span.done{background:#ffc95e;box-shadow:0 0 14px rgba(255,201,94,.9)}
+      .reyes-msg{min-height:96px;background:rgba(43,26,18,.72);border:2px solid rgba(255,201,94,.45);border-radius:18px;padding:16px 18px;font-weight:800;line-height:1.55;color:#fff3df;max-width:440px;margin:0 auto 18px}
+      .reyes-letter{display:none;background:linear-gradient(180deg,#fff8ea,#ffeecf);color:#4d2c05;border-radius:20px;padding:24px 22px;max-width:440px;margin:0 auto 20px;box-shadow:0 22px 50px rgba(0,0,0,.5);line-height:1.65;font-weight:700;text-align:left}
+      .reyes-letter.on{display:block;animation:reyesIn .7s ease both}
+      @keyframes reyesIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+      .reyes-letter h3{font-family:Fredoka,sans-serif;margin:0 0 10px;font-size:26px;color:#8e2443}
+      .reyes-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}
+      .reyes-hearts.on{display:block}
+      .reyes-hearts i{position:absolute;bottom:-40px;font-style:normal;animation:reyesRise 4.5s ease-in forwards}
+      @keyframes reyesRise{to{transform:translateY(-110vh) rotate(24deg);opacity:0}}
+      @media (prefers-reduced-motion:reduce){.reyes-clue,.reyes-photo,.reyes-snow{animation:none}}
+
     </style>
   </head>
   <body>
@@ -720,6 +758,44 @@
       </div>
       <p class="rotate-hint">Consejo: gira el móvil a horizontal para ver la casa más grande.</p>
       <p class="foot" id="footNote">Nivel 1 · La casa de piedra — Anita y Dani en Sigüenza</p>
+    </div>
+
+
+    <!-- NIVEL SECRETO DE REYES (solo con ?reyes, #reyes o desde la víspera de Reyes) -->
+    <div id="reyesOverlay" role="dialog" aria-label="Nivel secreto de Reyes para Ana">
+      <div class="reyes-stars" id="reyesStars"></div>
+      <div class="reyes-snow"></div>
+      <div class="reyes-hearts" id="reyesHearts"></div>
+      <div class="reyes-wrap">
+        <p class="reyes-kicker">Nivel secreto · Solo para Ana</p>
+        <h2 class="reyes-title">La noche de Reyes<br/>en Sigüenza</h2>
+        <p class="reyes-sub">Los Reyes no traen solo regalos. Traen una pista… y esta noche Anita y Dani han escondido <b>tres</b> en el cielo de Sigüenza. Tócalas y descúbrelas.</p>
+        <img class="reyes-photo" id="reyesIntroPhoto" alt="Anita y Dani mirando el atardecer desde el mirador, ilustración animada" />
+        <div class="reyes-scene" aria-label="Escena nocturna con tres pistas escondidas">
+          <div class="reyes-moon"></div>
+          <svg class="reyes-skyline" viewBox="0 0 460 150" aria-hidden="true">
+            <path d="M0 150 L0 105 L45 105 L45 78 L62 78 L62 60 L78 60 L78 78 L95 78 L95 105 L150 105 L150 66 L168 66 L168 42 L182 24 L196 42 L196 66 L214 66 L214 105 L285 105 L285 84 L305 84 L305 58 L322 58 L322 44 L338 44 L338 58 L355 58 L355 84 L375 84 L375 105 L460 105 L460 150 Z" fill="#191638"/>
+            <g fill="#ffd97a"><rect x="58" y="88" width="7" height="10" rx="3"/><rect x="176" y="78" width="8" height="12" rx="4"/><rect x="326" y="70" width="7" height="10" rx="3"/><rect x="402" y="90" width="7" height="10" rx="3"/><rect x="118" y="90" width="7" height="10" rx="3"/></g>
+          </svg>
+          <div class="reyes-ground"></div>
+          <button class="reyes-clue" data-clue="0" style="left:4%;top:6%" aria-label="Primera pista: la estrella">⭐</button>
+          <button class="reyes-clue" data-clue="1" style="left:42%;top:34%" aria-label="Segunda pista: la rosa">🌹</button>
+          <button class="reyes-clue" data-clue="2" style="right:2%;top:52%" aria-label="Tercera pista: la luna">🌙</button>
+        </div>
+        <div class="reyes-progress" id="reyesProgress"><span></span><span></span><span></span></div>
+        <p class="reyes-msg" id="reyesMsg">Hay tres luces escondidas en la noche. Toca la primera que veas…</p>
+        <div class="reyes-letter" id="reyesLetter">
+          <h3>Felices Reyes, Ana</h3>
+          <p>Que nunca te falte una escapada, una risa de las tuyas ni alguien que te mire como Dani mira a Anita en este juego: como si cada nivel contigo fuera el mejor.</p>
+          <p>Tu pista final: busca cerca de ti <b>una rosa que no se marchita</b> y <b>una luna con un conejito dentro</b>. Los Reyes las dejaron pensando en ti.</p>
+          <p style="text-align:right;margin-bottom:0">— Dani</p>
+        </div>
+        <img class="reyes-photo" id="reyesFinalPhoto" alt="Anita y Dani brindando, ilustración animada" style="display:none;margin-bottom:20px" />
+        <div class="btnrow">
+          <button class="btn gold" id="reyesPlayBtn" style="display:none">Seguir la escapada</button>
+          <button class="btn ghost" id="reyesCloseBtn">Volver al juego</button>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -3723,6 +3799,64 @@
         resetLevel(1);
         requestAnimationFrame(loop);
       });
+    
+      // ---------- Nivel secreto de Reyes ----------
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var now = new Date();
+        var reyesEve = new Date(2027, 0, 5, 18, 0, 0); // víspera de Reyes 2027
+        var secret = params.has("reyes") || location.hash === "#reyes" || now >= reyesEve;
+        if (!secret) return;
+        var overlay = document.getElementById("reyesOverlay");
+        document.getElementById("reyesIntroPhoto").src = MOMENT_SRCS[1];
+        document.getElementById("reyesFinalPhoto").src = MOMENT_SRCS[3];
+        var stars = document.getElementById("reyesStars");
+        for (var i = 0; i < 90; i++) {
+          var st = document.createElement("i");
+          var sz = 1.5 + Math.random() * 2.5;
+          st.style.cssText = "left:" + Math.random()*100 + "%;top:" + Math.random()*100 + "%;width:" + sz + "px;height:" + sz + "px;animation-delay:" + (Math.random()*2.6) + "s";
+          stars.appendChild(st);
+        }
+        var clues = [
+          "⭐ Primera pista: pide un deseo. Dani ya pidió el suyo… y salías tú en todos los niveles.",
+          "🌹 Segunda pista: hay una rosa esperándote. No es de las que se marchitan: es de las que se quedan.",
+          "🌙 Tercera pista: la luna guarda un conejito y un secreto. Como esta escapada: pequeña por fuera, enorme por dentro."
+        ];
+        var found = [false, false, false], count = 0;
+        var msg = document.getElementById("reyesMsg");
+        var dots = document.querySelectorAll("#reyesProgress span");
+        function celebrate() {
+          document.getElementById("reyesLetter").classList.add("on");
+          document.getElementById("reyesFinalPhoto").style.display = "inline-block";
+          document.getElementById("reyesPlayBtn").style.display = "";
+          msg.textContent = "¡Las tres pistas encontradas! Los Reyes han dejado algo más para ti, Ana…";
+          var hearts = document.getElementById("reyesHearts");
+          hearts.classList.add("on");
+          for (var j = 0; j < 26; j++) {
+            var h = document.createElement("i");
+            h.textContent = j % 3 ? "❤️" : "✨";
+            h.style.cssText = "left:" + Math.random()*96 + "%;font-size:" + (16 + Math.random()*20) + "px;animation-delay:" + (Math.random()*1.6) + "s";
+            hearts.appendChild(h);
+          }
+          document.getElementById("reyesLetter").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        document.querySelectorAll(".reyes-clue").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.dataset.clue);
+            if (found[idx]) return;
+            found[idx] = true; count++;
+            btn.classList.add("found");
+            dots[idx].classList.add("done");
+            msg.textContent = clues[idx] + (count < 3 ? "  (" + count + " de 3)" : "");
+            if (count === 3) setTimeout(celebrate, 650);
+          });
+        });
+        function closeReyes() { overlay.classList.remove("on"); }
+        document.getElementById("reyesCloseBtn").addEventListener("click", closeReyes);
+        document.getElementById("reyesPlayBtn").addEventListener("click", closeReyes);
+        overlay.classList.add("on");
+      })();
+
     </script>
   </body>
 </html>
